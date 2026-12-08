@@ -1,0 +1,15 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<h1>Agência de Turismo</h1>
+
+<h3 class="mt-4">Pacotes disponíveis</h3>
+<ul>
+    @foreach (var pacote in Model.Pacotes)
+    {
+        <li><a asp-page="/PacoteTuristicoDetails" asp-route-id="@pacote.Id">@pacote.Titulo</a> - @pacote.DataInicio.ToString("dd/MM/yyyy")</li>
+    }
+</ul>

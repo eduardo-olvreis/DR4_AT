@@ -1,0 +1,38 @@
+@page
+@model CreateReservaModel
+@{
+    ViewData["Title"] = "Nova Reserva";
+}
+
+<h1>Nova Reserva</h1>
+
+@if (TempData["Mensagem"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensagem"]</div>
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Reserva.ClienteId"></label>
+        <select asp-for="Reserva.ClienteId" asp-items="Model.Clientes" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Reserva.PacoteTuristicoId"></label>
+        <select asp-for="Reserva.PacoteTuristicoId" asp-items="Model.Pacotes" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Reserva.Observacao"></label>
+        <input asp-for="Reserva.Observacao" class="form-control" />
+        <span asp-validation-for="Reserva.Observacao" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Reservar</button>
+</form>
+
+<h3 class="mt-4">Registros em memória</h3>
+<ul>
+    @foreach (var registro in AgenciaTurismo.Delegates.Logs.Memoria)
+    {
+        <li>@registro</li>
+    }
+</ul>

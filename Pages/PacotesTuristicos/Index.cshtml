@@ -1,0 +1,60 @@
+@page
+@model AgenciaTurismo.Pages_PacotesTuristicos.IndexModel
+
+@{
+    ViewData["Title"] = "Pacotes Turísticos";
+}
+
+<h1>Pacotes Turísticos</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Novo pacote</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PacoteTuristico[0].Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PacoteTuristico[0].DataInicio)
+            </th>
+            <th>
+                Destinos
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PacoteTuristico[0].Preco)
+            </th>
+            <th>
+                Vagas
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.PacoteTuristico) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @item.DataInicio.ToString("dd/MM/yyyy")
+            </td>
+            <td>
+                @string.Join(", ", item.Destinos.Select(d => d.Nome))
+            </td>
+            <td>
+                @item.Preco.ToString("C")
+            </td>
+            <td>
+                @(item.CapacidadeMaxima - item.Reservas.Count) de @item.CapacidadeMaxima
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,35 @@
+@page
+@model CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Novo Pacote";
+}
+
+<h1>Novo Pacote Turístico</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Pacote.Titulo"></label>
+        <input asp-for="Pacote.Titulo" class="form-control" />
+        <span asp-validation-for="Pacote.Titulo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Pacote.DataInicio"></label>
+        <input asp-for="Pacote.DataInicio" class="form-control" />
+        <span asp-validation-for="Pacote.DataInicio" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Pacote.CapacidadeMaxima"></label>
+        <input asp-for="Pacote.CapacidadeMaxima" class="form-control" />
+        <span asp-validation-for="Pacote.CapacidadeMaxima" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Pacote.Preco"></label>
+        <input asp-for="Pacote.Preco" class="form-control" />
+        <span asp-validation-for="Pacote.Preco" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Destinos</label>
+        <select asp-for="DestinosSelecionados" asp-items="Model.Destinos" class="form-select" multiple></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

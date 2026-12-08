@@ -1,0 +1,29 @@
+@page "{id:int}"
+@model PacoteTuristicoDetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Pacote";
+}
+
+<h1>@Model.Pacote.Titulo</h1>
+
+<p>Código: @Model.Pacote.Id</p>
+<p>Data de início: @Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</p>
+<p>Preço da diária: @Model.Pacote.Preco.ToString("C")</p>
+<p>Capacidade máxima: @Model.Pacote.CapacidadeMaxima participantes</p>
+<p>Vagas disponíveis: @(Model.Pacote.CapacidadeMaxima - Model.Pacote.Reservas.Count)</p>
+
+<h3>Destinos</h3>
+<ul>
+    @foreach (var destino in Model.Pacote.Destinos)
+    {
+        <li>@destino.Nome - @destino.PaisDestino.Nome</li>
+    }
+</ul>
+
+<h3>Reservas</h3>
+<ul>
+    @foreach (var reserva in Model.Pacote.Reservas)
+    {
+        <li>@reserva.Cliente.Nome - @reserva.DataReserva.ToString("dd/MM/yyyy")</li>
+    }
+</ul>

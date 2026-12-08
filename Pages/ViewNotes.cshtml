@@ -1,0 +1,30 @@
+@page
+@model ViewNotesModel
+@{
+    ViewData["Title"] = "Notas";
+}
+
+<h1>Notas</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Nova anotação</label>
+        <textarea asp-for="Texto" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Texto" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
+
+<h3 class="mt-4">Arquivos</h3>
+<ul>
+    @foreach (var arquivo in Model.Arquivos)
+    {
+        <li><a asp-page="/ViewNotes" asp-route-arquivo="@arquivo">@arquivo</a></li>
+    }
+</ul>
+
+@if (Model.Conteudo != null)
+{
+    <h3>@Model.ArquivoSelecionado</h3>
+    <pre class="border p-2">@Model.Conteudo</pre>
+}
